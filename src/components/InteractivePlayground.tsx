@@ -194,14 +194,14 @@ export function InteractivePlayground({
     <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--card-shadow)] overflow-hidden">
       {/* Top Studio Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--border)] bg-[var(--bg)]/60">
-        <div className="flex items-center gap-1.5 overflow-x-auto">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setActiveTab('sandbox')}
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer focus-ring whitespace-nowrap ${
               activeTab === 'sandbox'
                 ? 'bg-[var(--primary)] text-white shadow-sm'
-                : 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--border)]/40'
+                : 'text-[#5F666E] dark:text-[#949CA8] hover:text-[#181B20] dark:hover:text-[#F3F5F8] hover:bg-[var(--border)]/40'
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
@@ -213,7 +213,7 @@ export function InteractivePlayground({
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer focus-ring whitespace-nowrap ${
               activeTab === 'contrast'
                 ? 'bg-[var(--primary)] text-white shadow-sm'
-                : 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--border)]/40'
+                : 'text-[#5F666E] dark:text-[#949CA8] hover:text-[#181B20] dark:hover:text-[#F3F5F8] hover:bg-[var(--border)]/40'
             }`}
           >
             <Contrast className="h-3.5 w-3.5" />
@@ -225,7 +225,7 @@ export function InteractivePlayground({
             className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer focus-ring whitespace-nowrap ${
               activeTab === 'export'
                 ? 'bg-[var(--primary)] text-white shadow-sm'
-                : 'text-[var(--fg-muted)] hover:text-[var(--fg)] hover:bg-[var(--border)]/40'
+                : 'text-[#5F666E] dark:text-[#949CA8] hover:text-[#181B20] dark:hover:text-[#F3F5F8] hover:bg-[var(--border)]/40'
             }`}
           >
             <Code2 className="h-3.5 w-3.5" />
@@ -448,8 +448,8 @@ export function InteractivePlayground({
                     </label>
                     <input
                       type="number"
-                      min="1"
-                      step="100"
+                      min="0.01"
+                      step="any"
                       required
                       value={amount}
                       onChange={(e) => setAmount(e.target.value)}

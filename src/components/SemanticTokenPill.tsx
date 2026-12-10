@@ -33,12 +33,12 @@ export function SemanticTokenPill({ token, onCopy }: SemanticTokenPillProps) {
           }}
         />
         <div className="min-w-0 flex-1">
-          <div className="text-[12.5px] font-bold text-[var(--fg)] truncate leading-snug">
+          <div className="text-[12px] font-bold text-[#181B20] dark:text-[#F3F5F8] leading-snug">
             {token.label}
           </div>
-          <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-[var(--fg-muted)]">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1 font-mono text-[11px] text-[#5F666E] dark:text-[#949CA8]">
             <span>{token.hex}</span>
-            <span className="opacity-70">({token.colorName})</span>
+            <span className="opacity-75">({token.colorName})</span>
           </div>
         </div>
         <span className="text-[var(--fg-muted)] opacity-0 group-hover:opacity-100 transition-opacity">

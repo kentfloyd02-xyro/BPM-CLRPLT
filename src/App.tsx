@@ -158,12 +158,12 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
-                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--fg)] hover:border-[var(--primary)] transition-all cursor-pointer shadow-2xs focus-ring"
+                className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-xs font-semibold text-[#181B20] dark:text-[#F3F5F8] hover:border-[var(--primary)] transition-all cursor-pointer shadow-2xs focus-ring"
                 aria-label="Toggle site theme"
               >
                 {theme === 'light' ? (
                   <>
-                    <Moon className="h-4 w-4 text-[var(--primary)]" />
+                    <Moon className="h-4 w-4 text-[#B81D24]" />
                     <span>Dark Mode</span>
                   </>
                 ) : (
@@ -179,7 +179,7 @@ export function App() {
           {/* Quick Jump Sub-nav */}
           <nav
             aria-label="Design system sections"
-            className="mt-3.5 pt-3 border-t border-[var(--border-subtle)] flex items-center gap-2 overflow-x-auto text-xs font-medium text-[var(--fg-muted)]"
+            className="mt-3.5 pt-3 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#5F666E] dark:text-[#949CA8]"
           >
             {[
               { href: '#light-palette', label: 'Light Palette' },
