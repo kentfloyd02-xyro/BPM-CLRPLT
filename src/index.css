@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Primary Brand & Light Mode Palette */
+  --primary: #B81D24;
+  --primary-hover: #D1242C;
+  --bg: #F8F9FB;
+  --surface: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --fg: #181B20;
+  --steel-graphite: #25292E;
+  --fg-muted: #5F666E;
+  --border: #E4E7EC;
+  --border-subtle: #EDF0F4;
+
+  /* Semantic Status & Chart Colors */
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-danger: #F43F5E;
+  --status-info: #3B82F6;
+  --status-neutral: #64748B;
+
+  /* Glass & Elevation */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(228, 231, 236, 0.85);
+  --card-shadow: 0 1px 2px rgba(24, 27, 32, 0.04), 0 4px 16px rgba(24, 27, 32, 0.04);
+  --card-shadow-hover: 0 4px 12px rgba(24, 27, 32, 0.07), 0 12px 28px rgba(24, 27, 32, 0.06);
+  --spotlight-color: rgba(184, 29, 36, 0.065);
+}
+
+.dark {
+  /* Dark Mode Accent & Layered Surfaces */
+  --primary: #E0313A;
+  --primary-hover: #F0444D;
+  --bg: #0B0D10;
+  --surface: #12151A;
+  --surface-elevated: #181C23;
+  --fg: #F3F5F8;
+  --steel-graphite: #25292E;
+  --fg-muted: #949CA8;
+  --border: #242A33;
+  --border-subtle: #1C2129;
+
+  /* Glass & Elevation */
+  --glass-bg: rgba(18, 21, 26, 0.78);
+  --glass-border: rgba(36, 42, 51, 0.85);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(224, 49, 58, 0.16);
+  --spotlight-color: rgba(224, 49, 58, 0.12);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    transition: background-color 200ms ease, color 200ms ease;
+    min-height: 100vh;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Pointer-following hover spotlight using CSS custom properties */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms ease,
+              border-color 200ms ease;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(
+    280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    var(--spotlight-color),
+    transparent 70%
+  );
+  z-index: 1;
+}
+
+.spotlight-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .spotlight-card::before {
+    display: none;
+  }
+  .spotlight-card:hover {
+    transform: none;
+  }
+}
+
+/* Subtle glass surface */
+.glass-header {
+  background-color: var(--glass-bg);
+  border-bottom: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Subtle animated entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
